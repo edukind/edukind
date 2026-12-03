@@ -6,7 +6,7 @@ A simple responsive charity website concept focused on children and education.
 - `index.html` — Home page
 - `about.html` — About Us page
 - `styles.css` — Shared responsive styling
-- `script.js` — Mobile navigation and current footer year
+- `script.js` — Mobile navigation, donation widget, website forms and footer year
 
 ## Preview
 Open `index.html` in a browser. No build step is required. Photos are loaded from Unsplash and will need an internet connection.
@@ -14,6 +14,6 @@ Open `index.html` in a browser. No build step is required. Photos are loaded fro
 ## Before publishing
 - Replace the draft About Us story with verified information.
 - Replace the example email with official contact details.
-- Connect donation buttons to a secure donation service; they are placeholders at present.
+- The donate and volunteer forms send to the EduKind Salesforce org (Web-to-Lead). Online card payment is not connected yet; staff follow up to take payment.
 - Add verified charity registration information, privacy policy, and real social links where appropriate.
 - Do not publish unverified impact statistics.

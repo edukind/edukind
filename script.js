@@ -42,6 +42,8 @@ if (donateBtn) {
   let frequency = "monthly";
   let amount = 1500;
   const note = document.querySelector("#donate-note span");
+  const amountInput = document.getElementById("donate-amount");
+  const frequencyInput = document.getElementById("donate-frequency");
   const notes = {
     monthly: "Monthly gifts help us plan a child's support for the whole school year.",
     once: "A one-time gift goes straight to school fees, books or tutoring where it's needed most.",
@@ -50,6 +52,8 @@ if (donateBtn) {
   const render = () => {
     donateBtn.textContent = `Donate ${fmt(amount)}${frequency === "monthly" ? " monthly" : ""}`;
     note.textContent = notes[frequency];
+    if (amountInput) amountInput.value = String(amount);
+    if (frequencyInput) frequencyInput.value = frequency;
   };
   document.querySelectorAll("[data-frequency]").forEach((b) => b.addEventListener("click", () => {
     frequency = b.dataset.frequency;
@@ -61,10 +65,43 @@ if (donateBtn) {
     document.querySelectorAll("[data-amount]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     render();
   }));
-  donateBtn.addEventListener("click", () => {
-    note.textContent = "Online payments are being set up. Please contact us at hello@edukind.org to give today.";
-  });
 }
+
+// "Start fundraising" preselects that option in the volunteer form
+document.querySelectorAll("[data-interest]").forEach((a) => a.addEventListener("click", () => {
+  const select = document.getElementById("volunteer-interest");
+  if (select) select.value = a.dataset.interest;
+}));
+
+// Website forms: each submission goes to Salesforce (Web-to-Lead), where a flow
+// creates the supporter and their sponsorship, gift or volunteer follow-up.
+document.querySelectorAll("form.sf-form").forEach((form) => {
+  const status = form.querySelector(".form-status");
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new URLSearchParams(new FormData(form));
+    const firstName = (data.get("first_name") || "").trim();
+    button.disabled = true;
+    status.classList.remove("error");
+    status.textContent = "Sending…";
+    try {
+      // Salesforce does not send CORS headers, so the response can't be read;
+      // a resolved request means it was delivered.
+      await fetch(form.action, { method: "POST", mode: "no-cors", body: data });
+      form.querySelectorAll('input:not([type="hidden"])').forEach((i) => { i.value = ""; });
+      status.textContent = form.dataset.kind === "volunteer"
+        ? `Thank you, ${firstName}! Our volunteer team will call you within two days.`
+        : `Thank you, ${firstName}! We've received your pledge and will contact you to complete your payment.`;
+    } catch (err) {
+      status.classList.add("error");
+      status.textContent = "Sorry, that didn't go through. Please try again or email hello@edukind.org.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
 
 // Footer year
 const year = document.getElementById("year");
