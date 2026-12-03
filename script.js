@@ -102,9 +102,9 @@ const startPayment = async (form, data) => {
   };
   const [Razorpay, res] = await Promise.all([
     loadRazorpay(),
-    // Sent as text/plain so the browser makes a "simple" cross-site request
-    // (no preflight); the Salesforce endpoint reads it as JSON either way.
-    fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) }),
+    // Sent as a plain form post so the browser makes a "simple" cross-site
+    // request (no preflight); Salesforce reads the fields from it.
+    fetch(api, { method: "POST", body: new URLSearchParams(body) }),
   ]);
   const result = await res.json();
   if (!result.ok) {
