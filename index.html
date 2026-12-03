@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -153,13 +153,13 @@
           <span class="badge teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
           <h3>Volunteer</h3>
           <p>Tutor on weekends or help at events, and share your skills with young learners.</p>
-          <a class="link" href="#contact">Become a volunteer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link" href="#volunteer">Become a volunteer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="card fundraise reveal">
           <span class="badge sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg></span>
           <h3>Fundraise</h3>
           <p>Run a challenge, a school fair or a workplace drive for EduKind.</p>
-          <a class="link" href="#contact">Start fundraising <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link" href="#volunteer" data-interest="Fundraise for EduKind">Start fundraising <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
@@ -178,7 +178,13 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Receipts and progress updates by email</li>
         </ul>
       </div>
-      <div class="donate-card reveal" aria-labelledby="donate-title">
+      <form class="donate-card reveal sf-form" id="donate-form" aria-labelledby="donate-title" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00DkO000001MkOb" method="POST" data-kind="donation">
+        <input type="hidden" name="oid" value="00DkO000001MkOb">
+        <input type="hidden" name="retURL" value="https://demogithub-sf.github.io/edukind/#donate">
+        <input type="hidden" name="lead_source" value="Web">
+        <input type="hidden" name="00NkO00000EXfCP" value="Donation">
+        <input type="hidden" name="00NkO00000EXeLH" value="1500" id="donate-amount">
+        <input type="hidden" name="00NkO00000EUNKJ" value="monthly" id="donate-frequency">
         <h3 id="donate-title">Make a donation</h3>
         <div class="segmented" role="group" aria-label="Donation frequency">
           <button type="button" data-frequency="monthly" aria-pressed="true">Monthly</button>
@@ -194,9 +200,54 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z"/></svg>
           <span>Monthly gifts help us plan a child's support for the whole school year.</span>
         </p>
-        <button class="btn btn-primary" type="button" id="donate-btn">Donate ₹1,500 monthly</button>
-        <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment</p>
+        <div class="field-row">
+          <label class="field">First name<input type="text" name="first_name" maxlength="40" autocomplete="given-name" required></label>
+          <label class="field">Last name<input type="text" name="last_name" maxlength="80" autocomplete="family-name" required></label>
+        </div>
+        <label class="field">Email<input type="email" name="email" maxlength="80" autocomplete="email" required></label>
+        <label class="field">Phone <span class="optional">(optional)</span><input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
+        <button class="btn btn-primary" type="submit" id="donate-btn">Donate ₹1,500 monthly</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>We'll contact you to complete your payment securely</p>
+      </form>
+    </div>
+  </section>
+  <!-- Volunteer -->
+  <section class="section volunteer-section" id="volunteer">
+    <div class="container donate-grid">
+      <div class="reveal">
+        <p class="eyebrow">Give your time</p>
+        <h2>Volunteer with EduKind</h2>
+        <p>Tutor children on Saturdays, help at school events or run a fundraiser. Tell us how you'd like to help and our volunteer team will call you.</p>
+        <ul class="tick-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Flexible weekend shifts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Training and lesson plans provided</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>See the difference you make</li>
+        </ul>
       </div>
+      <form class="donate-card reveal sf-form" id="volunteer-form" aria-labelledby="volunteer-title" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00DkO000001MkOb" method="POST" data-kind="volunteer">
+        <h3 id="volunteer-title">Become a volunteer</h3>
+        <input type="hidden" name="oid" value="00DkO000001MkOb">
+        <input type="hidden" name="retURL" value="https://demogithub-sf.github.io/edukind/#volunteer">
+        <input type="hidden" name="lead_source" value="Web">
+        <input type="hidden" name="00NkO00000EXfCP" value="Volunteer">
+        <div class="field-row">
+          <label class="field">First name<input type="text" name="first_name" maxlength="40" autocomplete="given-name" required></label>
+          <label class="field">Last name<input type="text" name="last_name" maxlength="80" autocomplete="family-name" required></label>
+        </div>
+        <label class="field">Email<input type="email" name="email" maxlength="80" autocomplete="email" required></label>
+        <label class="field">Phone <span class="optional">(optional)</span><input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
+        <label class="field">How would you like to help?
+          <select name="00NkO00000EVMwM" id="volunteer-interest" required>
+            <option value="Weekend tutoring">Weekend tutoring</option>
+            <option value="School events">School events</option>
+            <option value="Fundraise for EduKind">Fundraise for EduKind</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </label>
+        <button class="btn btn-teal" type="submit">Send my details</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -236,6 +287,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
