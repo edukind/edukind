@@ -156,6 +156,27 @@ document.querySelectorAll("form.sf-form").forEach((form) => {
     status.classList.remove("error");
     status.textContent = "Sending…";
     try {
+      // Volunteers: sent to EduKind's Salesforce site, which records the sign-up and
+      // answers, so the visitor only sees "thank you" once it has really been saved.
+      if (form.dataset.kind === "volunteer" && form.dataset.signupApi) {
+        const body = {
+          firstName: firstName,
+          lastName: (data.get("last_name") || "").trim(),
+          email: (data.get("email") || "").trim(),
+          phone: (data.get("phone") || "").trim(),
+          interest: data.get("00NkO00000EVMwM") || "",
+        };
+        const res = await fetch(form.dataset.signupApi, { method: "POST", body: new URLSearchParams(body) });
+        let result = {};
+        try { result = await res.json(); } catch (e) { /* not JSON: treated as a failure below */ }
+        if (!res.ok || !result.ok) {
+          status.classList.add("error");
+          status.textContent = result.error || "Sorry, that didn't go through. Please try again or email hello@edukind.org.";
+          return;
+        }
+        goToThankYou("volunteer", firstName);
+        return;
+      }
       if (form.dataset.kind === "donation") {
         let payment = null;
         try {
