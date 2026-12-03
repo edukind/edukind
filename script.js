@@ -102,7 +102,9 @@ const startPayment = async (form, data) => {
   };
   const [Razorpay, res] = await Promise.all([
     loadRazorpay(),
-    fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+    // Sent as text/plain so the browser makes a "simple" cross-site request
+    // (no preflight); the Salesforce endpoint reads it as JSON either way.
+    fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) }),
   ]);
   const result = await res.json();
   if (!result.ok) {
@@ -134,6 +136,13 @@ if (paymentForm && paymentForm.dataset.razorpayKey && secureText) {
   secureText.textContent = "Pay securely with UPI, card or netbanking via Razorpay";
 }
 
+const goToThankYou = (kind, firstName, amount, frequency) => {
+  const params = new URLSearchParams({ kind, name: firstName });
+  if (amount) params.set("amount", amount);
+  if (frequency) params.set("frequency", frequency);
+  window.location.href = `thank-you.html?${params}`;
+};
+
 document.querySelectorAll("form.sf-form").forEach((form) => {
   const status = form.querySelector(".form-status");
   const button = form.querySelector('button[type="submit"]');
@@ -152,6 +161,7 @@ document.querySelectorAll("form.sf-form").forEach((form) => {
         try {
           payment = await startPayment(form, data);
         } catch (err) {
+          console.warn("EduKind: online payment unavailable, sending as a pledge instead.", err);
           payment = null; // fall back to Web-to-Lead below
         }
         if (payment && payment.error) {
@@ -161,8 +171,7 @@ document.querySelectorAll("form.sf-form").forEach((form) => {
         }
         if (payment) {
           if (payment.paid) {
-            clear();
-            status.textContent = `Thank you, ${firstName}! Your payment was successful. A receipt is on its way to your email.`;
+            goToThankYou("paid", firstName, data.get("00NkO00000EXeLH"), data.get("00NkO00000EUNKJ"));
           } else {
             status.textContent = "Payment not completed. You can try again whenever you're ready.";
           }
@@ -172,10 +181,8 @@ document.querySelectorAll("form.sf-form").forEach((form) => {
       // Salesforce does not send CORS headers, so the response can't be read;
       // a resolved request means it was delivered.
       await fetch(form.action, { method: "POST", mode: "no-cors", body: data });
-      clear();
-      status.textContent = form.dataset.kind === "volunteer"
-        ? `Thank you, ${firstName}! Our volunteer team will call you within two days.`
-        : `Thank you, ${firstName}! We've received your pledge and will contact you to complete your payment.`;
+      if (form.dataset.kind === "volunteer") goToThankYou("volunteer", firstName);
+      else goToThankYou("pledge", firstName, data.get("00NkO00000EXeLH"), data.get("00NkO00000EUNKJ"));
     } catch (err) {
       status.classList.add("error");
       status.textContent = "Sorry, that didn't go through. Please try again or email hello@edukind.org.";
@@ -184,6 +191,29 @@ document.querySelectorAll("form.sf-form").forEach((form) => {
     }
   });
 });
+
+// Thank-you page: personalise the message from the link the forms send people to
+const thanksTitle = document.getElementById("thanks-title");
+if (thanksTitle) {
+  const q = new URLSearchParams(window.location.search);
+  const name = (q.get("name") || "").trim().slice(0, 40);
+  const amount = Number(q.get("amount")) || 0;
+  const monthly = q.get("frequency") === "monthly";
+  const rupees = amount ? "₹" + amount.toLocaleString("en-IN") : "";
+  const messages = {
+    paid: monthly
+      ? `Your ${rupees} monthly sponsorship is set up. It covers a child's school fees, books and tutoring all year round, and we'll send you updates on their progress.`
+      : `Your ${rupees} gift has been received. A receipt is on its way to your email.`,
+    pledge: `We've received your ${monthly ? `${rupees} monthly sponsorship` : `${rupees} gift`} pledge. Our team will be in touch shortly to help you complete your payment.`,
+    volunteer: "We've received your details. Our volunteer team will call you within two days to talk about how you'd like to help.",
+  };
+  const kind = messages[q.get("kind")] ? q.get("kind") : "paid";
+  if (name) thanksTitle.firstChild.textContent = `Thank you, ${name}, for your `;
+  document.getElementById("thanks-message").textContent = messages[kind].replace(/\s+/g, " ");
+  document.getElementById("thanks-eyebrow").textContent =
+    kind === "volunteer" ? "Welcome to the team" : kind === "pledge" ? "Pledge received" : "Payment successful";
+  document.title = name ? `Thank you, ${name} | EduKind` : document.title;
+}
 
 // Footer year
 const year = document.getElementById("year");

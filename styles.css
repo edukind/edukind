@@ -432,3 +432,8 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 .form-status.error { color: var(--coral-700); }
 .volunteer-section { background: var(--cream); }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* Thank-you page */
+.thanks-hero { min-height: clamp(520px, 78vh, 720px); }
+.thanks-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--sun); color: var(--teal-950); margin-bottom: 22px; }
+.thanks-icon svg { width: 34px; height: 34px; }
