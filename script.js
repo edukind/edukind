@@ -236,6 +236,41 @@ document.querySelectorAll("form.sf-form").forEach((form) => {
   });
 });
 
+// Apply for support (apply.html): sent to EduKind's Salesforce site, which records the
+// application and answers, so the family only sees "thank you" once it has been saved.
+const applyForm = document.getElementById("apply-form");
+if (applyForm && applyForm.dataset.applyApi) {
+  const status = applyForm.querySelector(".form-status");
+  const button = applyForm.querySelector('button[type="submit"]');
+  applyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!applyForm.reportValidity()) return;
+    const data = new FormData(applyForm);
+    const body = new URLSearchParams();
+    data.forEach((value, key) => body.set(key, String(value).trim()));
+    button.disabled = true;
+    status.classList.remove("error");
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(applyForm.dataset.applyApi, { method: "POST", body });
+      let result = {};
+      try { result = await res.json(); } catch (e) { /* not JSON: treated as a failure below */ }
+      if (!res.ok || !result.ok) {
+        status.classList.add("error");
+        status.textContent = result.error || "Sorry, that didn't go through. Please try again or call +91 77084 61858.";
+        return;
+      }
+      const params = new URLSearchParams({ kind: "application", name: body.get("guardianName") || "", child: body.get("childFirst") || "" });
+      window.location.href = `thank-you.html?${params}`;
+    } catch (err) {
+      status.classList.add("error");
+      status.textContent = "Sorry, that didn't go through. Please try again or call +91 77084 61858.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 // Thank-you page: personalise the message from the link the forms send people to
 const thanksTitle = document.getElementById("thanks-title");
 if (thanksTitle) {
@@ -250,11 +285,15 @@ if (thanksTitle) {
       : `Your ${rupees} gift has been received. A receipt is on its way to your email.`,
     pledge: `We've received your ${monthly ? `${rupees} monthly sponsorship` : `${rupees} gift`} pledge. Our team will be in touch shortly to help you complete your payment.`,
     volunteer: "We've received your details. Our volunteer team will call you within two days to talk about how you'd like to help.",
+    application: `We've received your application${(q.get("child") || "").trim() ? ` for ${(q.get("child") || "").trim().slice(0, 40)}` : ""}. Our team will look at it and call you within a week to arrange the next step.`,
   };
   const kind = messages[q.get("kind")] ? q.get("kind") : "paid";
-  if (name) thanksTitle.firstChild.textContent = `Thank you, ${name}, for your `;
+  if (kind === "application") {
+    thanksTitle.textContent = name ? `Thank you, ${name}.` : "Thank you.";
+  } else if (name) thanksTitle.firstChild.textContent = `Thank you, ${name}, for your `;
   document.getElementById("thanks-message").textContent = messages[kind].replace(/\s+/g, " ");
   document.getElementById("thanks-eyebrow").textContent =
+    kind === "application" ? "Application received" :
     kind === "volunteer" ? "Welcome to the team" : kind === "pledge" ? "Pledge received" : "Payment successful";
   document.title = name ? `Thank you, ${name} | EduKind` : document.title;
 }
