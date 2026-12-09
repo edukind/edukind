@@ -267,6 +267,7 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 }
 .amounts button:hover { border-color: var(--teal-600); }
 .amounts button[aria-pressed="true"] { border-color: var(--teal-700); background: var(--teal-50); }
+.other-amount[hidden] { display: none; }
 .impact-note {
   display: flex; gap: 10px; align-items: flex-start; background: var(--sun-50); color: #6b4a00;
   border-radius: 14px; padding: 12px 14px; font-size: .9rem; margin: 6px 0 18px;
