@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parents and guardians can apply to EduKind for help with school fees, books and after-school tutoring.">
+  <meta name="theme-color" content="#1f5f6b">
+  <title>Apply for support | EduKind</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="EduKind home"><img src="logo.svg" alt="EduKind — Your gift, their future" width="186" height="75"></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About us</a>
+      <a href="index.html#what-we-do">What we do</a>
+      <a href="index.html#get-involved">Get involved</a>
+      <a class="active" href="apply.html" aria-current="page">Apply for support</a>
+      <a class="btn btn-primary btn-sm" href="index.html#donate">Donate now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero-full about-hero" aria-label="Introduction">
+    <div class="container">
+      <div class="hero-copy">
+        <p class="eyebrow on-dark">For parents and guardians</p>
+        <h1>Apply for <span class="highlight">support.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 4 160 2 296 10" fill="none" stroke="#e8743b" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+        <p class="lead">EduKind helps children from low-income families with school fees, books and supplies, and after-school tutoring. Tell us about your child and our team will be in touch.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#apply">Start your application
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost-light" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application form -->
+  <section class="section volunteer-section" id="apply">
+    <div class="container donate-grid">
+      <div class="reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>Applying is free and takes five minutes</h2>
+        <p>Fill in one form for each child. We support families with a monthly income of up to ₹15,000.</p>
+        <ul class="tick-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Send us your child's details and your family income</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Our team calls you and visits your home</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Once approved, your child starts with EduKind</li>
+        </ul>
+        <p class="apply-note">Your details are only used by EduKind to look at your application.</p>
+      </div>
+      <form class="donate-card reveal apply-form" id="apply-form" aria-labelledby="apply-title" novalidate data-apply-api="https://spt7.my.site.com/supportersvforcesite/services/apexrest/edukind/apply">
+        <h3 id="apply-title">Apply for your child</h3>
+        <div class="hp-field" aria-hidden="true">
+          <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="field-row">
+          <label class="field">Child's first name<input type="text" name="childFirst" maxlength="40" required></label>
+          <label class="field">Child's last name<input type="text" name="childLast" maxlength="80" required></label>
+        </div>
+        <div class="field-row">
+          <label class="field">Date of birth <span class="optional">(optional)</span><input type="date" name="birthdate"></label>
+          <label class="field">Class <span class="optional">(optional)</span><input type="text" name="className" maxlength="20" placeholder="e.g. Class 4"></label>
+        </div>
+        <label class="field">School <span class="optional">(optional)</span><input type="text" name="school" maxlength="120"></label>
+        <label class="field">Support needed
+          <select name="program" required>
+            <option value="School Fees Support">School fees</option>
+            <option value="Books and Supplies Kit">Books and supplies</option>
+            <option value="After-School Tutoring">After-school tutoring</option>
+          </select>
+        </label>
+        <label class="field">Parent or guardian's name<input type="text" name="guardianName" maxlength="120" autocomplete="name" required></label>
+        <div class="field-row">
+          <label class="field">Mobile number<input type="tel" name="phone" maxlength="40" autocomplete="tel" required></label>
+          <label class="field">Email <span class="optional">(optional)</span><input type="email" name="email" maxlength="80" autocomplete="email"></label>
+        </div>
+        <div class="field-row">
+          <label class="field">Monthly income (₹)<input type="number" name="income" min="0" step="1" inputmode="numeric" required></label>
+          <label class="field">People at home <span class="optional">(optional)</span><input type="number" name="household" min="1" max="30" step="1" inputmode="numeric"></label>
+        </div>
+        <label class="field">Anything else we should know? <span class="optional">(optional)</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+        <button class="btn btn-teal" type="submit">Send my application</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="logo.svg" alt="EduKind — Your gift, their future" width="220" height="89">
+      <p>Helping children learn, grow and imagine a brighter tomorrow.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="index.html#what-we-do">What we do</a></li>
+        <li><a href="index.html#get-involved">Get involved</a></li>
+        <li><a href="apply.html">Apply for support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@edukind.org">hello@edukind.org</a></li>
+        <li><a href="tel:+917708461858">+91 77084 61858</a></li>
+        <li><address style="font-style: normal">62/50 Bharathi Salai, Porur,<br>Chennai, Tamil Nadu</address></li>
+      </ul>
+    </div>
+    <div class="footer-cta">
+      <h4>Support a child</h4>
+      <p>Become a monthly sponsor and help a child stay in school.</p>
+      <a class="btn btn-primary btn-sm" href="index.html#donate">Donate now</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> EduKind. All rights reserved.</span>
+    <span>Registered charity no. 111222</span>
+  </div>
+</footer>
+
+<script src="script.js?v=10"></script>
+</body>
+</html>

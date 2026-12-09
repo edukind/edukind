@@ -425,6 +425,16 @@ h3 { font-size: 1.35rem; font-weight: 700; }
   font: 400 1rem var(--font-body); color: var(--ink);
 }
 .field input:focus, .field select:focus { outline: none; border-color: var(--teal-600); }
+.field textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 14px; resize: vertical;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--white);
+  font: 400 1rem var(--font-body); color: var(--ink);
+}
+.field textarea:focus { outline: none; border-color: var(--teal-600); }
+.apply-form .btn { margin-top: 6px; }
+.apply-form .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+.apply-note { font-size: .92rem; color: var(--muted); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .sf-form .btn { margin-top: 6px; }
 .sf-form .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
