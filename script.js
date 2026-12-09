@@ -42,7 +42,6 @@ if (donateBtn) {
   let frequency = "monthly";
   let amount = 1500;
   let presetAmount = 1500;
-  const otherField = document.getElementById("other-amount-field");
   const otherInput = document.getElementById("donate-other");
   const note = document.querySelector("#donate-note span");
   const amountInput = document.getElementById("donate-amount");
@@ -61,12 +60,12 @@ if (donateBtn) {
   document.querySelectorAll("[data-frequency]").forEach((b) => b.addEventListener("click", () => {
     frequency = b.dataset.frequency;
     document.querySelectorAll("[data-frequency]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    // Any amount is allowed for one-time gifts. Monthly sponsorships use the set amounts.
-    if (otherField && otherInput) {
+    // Any amount: from 500 a month for sponsorships, from 100 for one-time gifts.
+    if (otherInput) {
       const once = frequency === "once";
-      otherField.hidden = !once;
-      otherInput.disabled = !once;
-      if (!once && otherInput.value) { otherInput.value = ""; selectPreset(presetAmount); }
+      otherInput.min = once ? "100" : "500";
+      const range = document.getElementById("other-amount-range");
+      if (range) range.textContent = once ? "(₹100 to ₹5,00,000)" : "(₹500 to ₹5,00,000 a month)";
     }
     render();
   }));
