@@ -41,6 +41,9 @@ const donateBtn = document.getElementById("donate-btn");
 if (donateBtn) {
   let frequency = "monthly";
   let amount = 1500;
+  let presetAmount = 1500;
+  const otherField = document.getElementById("other-amount-field");
+  const otherInput = document.getElementById("donate-other");
   const note = document.querySelector("#donate-note span");
   const amountInput = document.getElementById("donate-amount");
   const frequencyInput = document.getElementById("donate-frequency");
@@ -58,13 +61,34 @@ if (donateBtn) {
   document.querySelectorAll("[data-frequency]").forEach((b) => b.addEventListener("click", () => {
     frequency = b.dataset.frequency;
     document.querySelectorAll("[data-frequency]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    // Any amount is allowed for one-time gifts. Monthly sponsorships use the set amounts.
+    if (otherField && otherInput) {
+      const once = frequency === "once";
+      otherField.hidden = !once;
+      otherInput.disabled = !once;
+      if (!once && otherInput.value) { otherInput.value = ""; selectPreset(presetAmount); }
+    }
     render();
   }));
+  const selectPreset = (value) => {
+    presetAmount = amount = value;
+    document.querySelectorAll("[data-amount]").forEach((x) => x.setAttribute("aria-pressed", String(Number(x.dataset.amount) === value)));
+  };
   document.querySelectorAll("[data-amount]").forEach((b) => b.addEventListener("click", () => {
-    amount = Number(b.dataset.amount);
-    document.querySelectorAll("[data-amount]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    if (otherInput) otherInput.value = "";
+    selectPreset(Number(b.dataset.amount));
     render();
   }));
+  if (otherInput) otherInput.addEventListener("input", () => {
+    const value = Math.floor(Number(otherInput.value));
+    if (otherInput.value && value > 0) {
+      amount = value;
+      document.querySelectorAll("[data-amount]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    } else {
+      selectPreset(presetAmount);
+    }
+    render();
+  });
 }
 
 // "Start fundraising" preselects that option in the volunteer form
